@@ -72,7 +72,6 @@ GLOBAL_LIST_INIT(aperture_turret_ally_death_vo, list(
 ))
 
 #define APERTURE_TURRET_ICON 'modular_bluemoon/icons/obj/aperture_turret.dmi'
-#define APERTURE_GLADOS_ICON 'modular_bluemoon/icons/mob/glados.dmi'
 #define APERTURE_GLADOS_ICON_STATE "Glados"
 #define APERTURE_GLADOS_ICON_WIGGLE "GladosWiggle"
 #define APERTURE_GLADOS_ICON_LOOK_LEFT "GladosLookingLeft"

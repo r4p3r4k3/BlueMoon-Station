@@ -49,54 +49,81 @@ export const Uplink = () => {
   );
 };
 
+const MAX_ACTIVE_ACTION_CONTRACTS = 3;
+
 const ActionContractPool = (props) => {
   const { profile, act } = props;
   const pool = profile?.contract_pool || [];
-  const [draggedContract, setDraggedContract] = useState('');
+  const activeContracts = profile?.contracts || [];
+  const activeCount = activeContracts.filter(contract => contract.contract_type !== 'item_retrieval').length;
+  const [searchText, setSearchText] = useState('');
+  const testSearch = createSearch(searchText, contract => [
+    contract.title,
+    contract.description,
+    contract.target_name,
+    contract.target_role,
+  ].filter(Boolean).join(' '));
+  const filteredPool = pool.filter(testSearch);
 
   return (
-    <Section title="Пул контрактов">
-      <Stack>
-        <Stack.Item width="55%">
-          <Section title="Доступные задания" level={2}>
-            {pool.length === 0 ? (
-              <NoticeBox>Новых контрактов пока нет.</NoticeBox>
-            ) : pool.map(contract => (
-              <Section
-                key={contract.contract_id}
-                title={contract.title}
-                draggable
-                onDragStart={() => setDraggedContract(contract.contract_id)}
-                style={{ cursor: 'grab' }}>
-                <Box>{contract.description}</Box>
-                <Box mt={0.5} color="label">
-                  Цель: {contract.target_name} · {contract.target_role}
-                  {' · '}Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
-                </Box>
-              </Section>
-            ))}
-          </Section>
-        </Stack.Item>
-        <Stack.Item grow>
-          <Section
-            title="Активные задания"
-            level={2}
-            style={{ minHeight: '180px' }}
-            onDragOver={event => event.preventDefault()}
-            onDrop={() => {
-              if (draggedContract) {
-                act('traitor_reputation_action', {
-                  subaction: 'activate_contract',
-                  contract_id: draggedContract,
-                });
-                setDraggedContract('');
-              }
-            }}>
-            <NoticeBox>
-              Перетащите сюда карточку контракта. Активно одновременно до 3 заданий.
-            </NoticeBox>
-          </Section>
-        </Stack.Item>
+    <Section title={`Контракты к принятию (${pool.length})`}>
+      <Stack vertical>
+        <Stack align="center">
+          <Stack.Item grow>
+            <Input
+              fluid
+              value={searchText}
+              placeholder="Поиск по заданию или цели"
+              onInput={(event, value) => setSearchText(value)} />
+          </Stack.Item>
+          <Stack.Item>
+            <Box color={activeCount >= MAX_ACTIVE_ACTION_CONTRACTS ? 'average' : 'label'}>
+              В работе: {activeCount}/{MAX_ACTIVE_ACTION_CONTRACTS}
+            </Box>
+          </Stack.Item>
+        </Stack>
+        <Box style={{ maxHeight: '300px', overflowY: 'auto', paddingRight: '4px' }}>
+          {pool.length === 0 ? (
+            <NoticeBox>Новых контрактов пока нет.</NoticeBox>
+          ) : filteredPool.length === 0 ? (
+            <NoticeBox>По этому запросу контрактов нет.</NoticeBox>
+          ) : (
+            <Stack vertical>
+              {filteredPool.map(contract => (
+                <Stack.Item key={contract.contract_id}>
+                  <Section
+                    fitted
+                    level={2}
+                    style={{
+                      background: 'rgba(0, 0, 0, 0.2)',
+                      marginBottom: '4px',
+                    }}>
+                    <Stack align="center">
+                      <Stack.Item grow>
+                        <Box fontWeight="bold">{contract.title}</Box>
+                        <Box color="label">{contract.description}</Box>
+                        <Box mt={0.5} color="average">
+                          Цель: {contract.target_name} · {contract.target_role}
+                          {' · '}Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
+                        </Box>
+                      </Stack.Item>
+                      <Stack.Item>
+                        <Button
+                          icon="plus"
+                          disabled={activeCount >= MAX_ACTIVE_ACTION_CONTRACTS}
+                          onClick={() => act('traitor_reputation_action', {
+                            subaction: 'activate_contract',
+                            contract_id: contract.contract_id,
+                          })}
+                          content="Взять" />
+                      </Stack.Item>
+                    </Stack>
+                  </Section>
+                </Stack.Item>
+              ))}
+            </Stack>
+          )}
+        </Box>
       </Stack>
     </Section>
   );
@@ -211,113 +238,50 @@ const ReputationDossier = (props) => {
         <Box color="label">Автор адаптации: {profile?.author || 'motespeck'}</Box>
         <Box color="label">Репутация: {profile?.reputation || 0}</Box>
         <Box color="label">Уровень: {profile?.threat_label || 'Нет подтверждённых признаков'}</Box>
-        <Box color="label">Доступно ТК: {profile?.available_tc || 0}</Box>
+        <Box color="label">Доступно CR: {profile?.available_tc || 0}</Box>
         <Box mt={1}>{nextText}</Box>
+      </Section>
+      <Section title={`Цели агента (${profile?.goals?.length || 0})`}>
+        {profile?.goals?.length ? profile.goals.map((goal, index) => (
+          <Section key={index} level={2} fitted>
+            <Box color={goal.completed ? 'good' : 'label'}>
+              {goal.completed ? '✓ ' : ''}{goal.description}
+            </Box>
+            <Box mt={0.5} color={goal.completed ? 'good' : 'average'}>
+              {goal.target > 0
+                ? `Прогресс: ${goal.progress || 0}/${goal.target}`
+                : goal.completed ? 'Завершено' : 'Выполняется'}
+            </Box>
+          </Section>
+        )) : (
+          <NoticeBox>Цели агента пока не назначены.</NoticeBox>
+        )}
       </Section>
       <Section title="Статистика">
         <Stack>
-          <Box mr={2}>Выполнено контракты: {profile?.completed_goals || 0}</Box>
-          <Box mr={2}>Получено ТК: {profile?.earned_tc || 0}</Box>
-          <Box>Потрачено ТК: {profile?.spent_tc || 0}</Box>
+          <Box mr={2}>Выполнено контрактов: {profile?.completed_goals || 0}</Box>
+          <Box mr={2}>Получено CR: {profile?.earned_tc || 0}</Box>
+          <Box>Потрачено CR: {profile?.spent_tc || 0}</Box>
         </Stack>
         <Box mt={1} color={profile?.quality_score >= 90 ? 'good' : 'label'}>
           Качество работы: {profile?.quality_score || 0}/100
           {' · '}Оценённых заданий: {profile?.quality_contracts || 0}
         </Box>
       </Section>
-      <Section title="Способности InteQ">
-        {!!perks.agent_chat && (
-          <Section title="Защищённый канал" level={2}>
-            <Input
-              fluid
-              value={agentMessage}
-              placeholder="Сообщение другим агентам"
-              onInput={(event, value) => setAgentMessage(value)}
-              mb={1} />
-            <Button
-              icon="satellite-dish"
-              disabled={!agentMessage}
-              onClick={() => {
-                act('traitor_reputation_action', {
-                  subaction: 'agent_chat',
-                  message: agentMessage,
-                });
-                setAgentMessage('');
-              }}
-              content="Передать" />
-          </Section>
-        )}
-        {!!perks.comms_blackout && (
-          <Section title="Отключение связи" level={2} buttons={
-            <Button
-              icon="tower-broadcast"
-              disabled={(perkCooldowns.comms || 0) > 0}
-              onClick={() => act('traitor_reputation_action', { subaction: 'comms_blackout' })}
-              content={perkCooldowns.comms > 0 ? 'Перезарядка' : 'Отключить на 90 секунд'} />
-          } />
-        )}
-        {!!perks.crew_recruit && (
-          <Section title="Агентский контакт" level={2}>
-            {recruitCandidates.length === 0 ? (
-              <Box color="label">Подходящих членов экипажа нет.</Box>
-            ) : (
-              <Stack>
-                <Stack.Item grow>
-                  <select
-                    value={selectedRecruit}
-                    onChange={event => setSelectedRecruit(event.target.value)}
-                    style={{ width: '100%' }}>
-                    {recruitCandidates.map(candidate => (
-                      <option key={candidate.ref} value={candidate.ref}>
-                        {candidate.name} · {candidate.role}
-                      </option>
-                    ))}
-                  </select>
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    icon="handshake"
-                    disabled={(perkCooldowns.recruit || 0) > 0}
-                    onClick={() => act('traitor_reputation_action', {
-                      subaction: 'crew_recruit',
-                      target_ref: selectedRecruit,
-                    })}
-                    content="Предложить" />
-                </Stack.Item>
-              </Stack>
-            )}
-          </Section>
-        )}
-        {!!perks.false_alert && (
-          <Section title="Кадровая тревога" level={2} buttons={
-            <Button
-              icon="file-circle-exclamation"
-              disabled={(perkCooldowns.alert || 0) > 0}
-              onClick={() => act('traitor_reputation_action', { subaction: 'false_alert' })}
-              content={perkCooldowns.alert > 0 ? 'Перезарядка' : 'Отправить уведомление'} />
-          } />
-        )}
-        {!!perks.evac_priority && (
-          <Section title="Приоритет эвакуации" level={2} buttons={
-            <Button
-              icon="rocket"
-              disabled={(perkCooldowns.evac || 0) > 0}
-              onClick={() => act('traitor_reputation_action', { subaction: 'evac_priority' })}
-              content={perkCooldowns.evac > 0 ? 'Перезарядка' : 'Ускорить шаттл'} />
-          } />
-        )}
-      </Section>
-      <Section title="InteQ PVP-досье" buttons={
-        <Button
-          icon="crosshairs"
-          disabled={!profile?.pvp_enabled}
-          onClick={() => act('traitor_reputation_action', { subaction: 'spawn_pvp_contract' })}
-          content="Получить досье" />
-      }>
-        <Box color="label">
-          Получите задание на скрытую ликвидацию с дополнительным сценарием.
-        </Box>
-      </Section>
+      <ReputationPerks profile={profile} act={act} />
+      <ActionContractPool profile={profile} act={act} />
+      {!!profile?.pvp_enabled && (
+        <Section title="Заказ на устранение" buttons={
+          <Button
+            icon="crosshairs"
+            onClick={() => act('traitor_reputation_action', { subaction: 'spawn_pvp_contract' })}
+            content="Получить заказ" />
+        }>
+          <Box color="label">
+            Получите цель для скрытого заказа на устранение.
+          </Box>
+        </Section>
+      )}
       <Section title="Контракты" buttons={
         <Button
           icon="rotate"
@@ -332,7 +296,16 @@ const ReputationDossier = (props) => {
             key={contract.contract_id}
             title={contract.title}
             buttons={
-              contract.contract_type !== 'item_retrieval'
+              contract.contract_type === 'steal_item'
+                ? <Button
+                  icon="paper-plane"
+                  disabled={!contract.theft_completed}
+                  onClick={() => act('traitor_reputation_action', {
+                    subaction: 'send_contract_capsule',
+                    contract_id: contract.contract_id,
+                  })}
+                  content="Отправить капсулу" />
+                : contract.contract_type !== 'item_retrieval'
                 ? <Button
                   icon={contract.contract_type === 'pvp_contract' ? 'crosshairs' : 'clock'}
                   disabled
@@ -353,8 +326,13 @@ const ReputationDossier = (props) => {
                 {' · '}Воровство: {contract.theft_completed ? 'выполнено' : 'не выполнено'}
               </Box>
             )}
+            {contract.location && contract.location !== 'Станция' && (
+              <Box mt={0.5} color="label">
+                Место: {contract.location}
+              </Box>
+            )}
             <Box mt={0.5} color="label">
-              Место: {contract.location} · Награда: {contract.reward_tc} ТК / {contract.reputation_reward} репутации
+              Награда: {contract.reward_tc} CR / {contract.reputation_reward} репутации
             </Box>
           </Section>
         ))}
@@ -586,7 +564,7 @@ const ItemList = (props) => {
       <Section fill scrollable>
         <Stack vertical>
           {items.map(item => (
-            <Stack.Item key={item.name} mt={0.5}>
+            <Stack.Item key={item.id || item.name} mt={0.5}>
               <Section
                 fitted
                 className={item.locked ? 'uplink--locked' : undefined}>
@@ -648,7 +626,7 @@ const ItemList = (props) => {
           paddingRight: '4px',
         }}>
         {items.map(item => (
-          <Stack.Item key={item.name}>
+          <Stack.Item key={item.id || item.name}>
             <Section
               className={item.locked ? 'uplink--locked' : undefined}
               style={{

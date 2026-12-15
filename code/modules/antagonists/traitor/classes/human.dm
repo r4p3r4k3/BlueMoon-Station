@@ -3,6 +3,9 @@
 	chaos = 0
 
 /datum/traitor_class/human/forge_objectives(datum/antagonist/traitor/T)
+	if(type == /datum/traitor_class/human || istype(src, /datum/traitor_class/human/subterfuge))
+		forge_reputation_objectives(T)
+		return
 	var/objective_count = 0 			//Hijacking counts towards number of objectives
 	if(!SSticker.mode.exchange_blue && SSticker.mode.traitors.len >= 8) 	//Set up an exchange if there are enough traitors
 		if(!SSticker.mode.exchange_red)

@@ -127,12 +127,12 @@ GLOBAL_LIST_EMPTY(uplinks)
 	return FALSE
 
 /// Те же условия, что и для строки в каталоге (hijack_only, blocked_round_types, роль, вид). Нужен для Random Item и защиты покупки.
-/datum/component/uplink/proc/is_uplink_item_visible_to_user(mob/user, datum/uplink_item/I)
+/datum/component/uplink/proc/is_uplink_item_visible_to_user(mob/user, datum/uplink_item/I, check_reputation = TRUE)
 	if(!I || I.limited_stock == 0 || (I.type in blocked_uplink_items))
 		return FALSE
 	var/datum/antagonist/traitor/traitor_datum = user?.mind?.has_antag_datum(/datum/antagonist/traitor)
 	var/datum/traitor_reputation_system/reputation_system = traitor_datum?.reputation_system
-	if(reputation_system)
+	if(check_reputation && reputation_system)
 		var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
 		if(reputation_system.reputation < minimum_reputation)
 			return FALSE
@@ -270,23 +270,25 @@ GLOBAL_LIST_EMPTY(uplinks)
 		var/list/cat = list(
 			"name" = category,
 			"items" = (category == selected_cat ? list() : null))
-		var/has_locked_item = FALSE
+		var/locked_item_index = 0
 		var/item_index = 0
 		for(var/item in uplink_items[category])
 			var/datum/uplink_item/I = uplink_items[category][item]
 			item_index++
+			if(!is_uplink_item_visible_to_user(user, I, FALSE))
+				continue
 			if(reputation_system)
 				var/minimum_reputation = reputation_system.minimum_reputation_for_item(I)
 				if(reputation_system.reputation < minimum_reputation)
-					if(!has_locked_item)
-						cat["items"] += list(list(
-							"name" = "Зашифрованная позиция",
-							"cost" = 0,
-							"desc" = "Сигнал ненадёжен. Требуется репутация: [minimum_reputation].",
-							"icon" = null,
-							"locked" = TRUE,
-						))
-						has_locked_item = TRUE
+					locked_item_index++
+					cat["items"] += list(list(
+						"id" = "locked-[category]-[locked_item_index]",
+						"name" = "Зашифрованная позиция [locked_item_index]",
+						"cost" = 0,
+						"desc" = "Сигнал ненадёжен. Требуется репутация: [minimum_reputation].",
+						"icon" = null,
+						"locked" = TRUE,
+					))
 					continue
 				var/item_cost = get_purchase_cost(I)
 				var/catalog_rotation = uplink_catalog_seed + item_index + round(world.time / TRAITOR_REPUTATION_CATALOG_ROTATION)
@@ -299,8 +301,6 @@ GLOBAL_LIST_EMPTY(uplinks)
 					catalog_chance = 65
 				if((catalog_rotation % 100) >= catalog_chance)
 					continue
-			else if(!is_uplink_item_visible_to_user(user, I))
-				continue
 			cat["items"] += list(list(
 				"name" = I.name,
 				"cost" = get_purchase_cost(I),
@@ -331,6 +331,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 				usr?.playsound_local(usr, 'sound/machines/terminal_off.ogg', 50, FALSE)
 			if("activate_contract")
 				reputation_system.activate_contract(params["contract_id"])
+			if("send_contract_capsule")
+				reputation_system.send_contract_capsule(usr, params["contract_id"])
 			if("spawn_pvp_contract")
 				reputation_system.spawn_pvp_contract()
 				return TRUE
