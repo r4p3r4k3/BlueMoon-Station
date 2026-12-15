@@ -693,11 +693,12 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	var/mob/living/carbon/human/target = contract.target_ref?.resolve()
 	target_ref = WEAKREF(target)
 	if(target)
-		RegisterSignal(target, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_target_damage))
+		RegisterSignal(target, COMSIG_LIVING_DAMAGE_APPLIED, PROC_REF(on_target_damage_applied))
 		RegisterSignal(target, COMSIG_LIVING_ATTACKER_SET, PROC_REF(on_target_attacker_set))
 		RegisterSignal(target, COMSIG_LIVING_STATUS_UNCONSCIOUS, PROC_REF(on_target_unconscious))
 		RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_target_death))
 		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_target_deleted))
+		RegisterSignal(target, COMSIG_LIVING_STAMINA_CRITICAL, PROC_REF(on_target_stamina_critical))
 	var/obj/item/required_item = contract.required_item_ref?.resolve()
 	if(required_item)
 		required_item_ref = WEAKREF(required_item)
@@ -706,10 +707,11 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 /datum/traitor_reputation_action_tracker/Destroy()
 	var/mob/living/carbon/human/target = target_ref?.resolve()
 	if(target)
-		UnregisterSignal(target, COMSIG_MOB_APPLY_DAMAGE)
+		UnregisterSignal(target, COMSIG_LIVING_DAMAGE_APPLIED)
 		UnregisterSignal(target, COMSIG_LIVING_ATTACKER_SET)
 		UnregisterSignal(target, COMSIG_LIVING_STATUS_UNCONSCIOUS)
 		UnregisterSignal(target, list(COMSIG_LIVING_DEATH, COMSIG_PARENT_QDELETING))
+		UnregisterSignal(target, COMSIG_LIVING_STAMINA_CRITICAL)
 	var/obj/item/required_item = required_item_ref?.resolve()
 	if(required_item)
 		UnregisterSignal(required_item, COMSIG_ITEM_PICKUP)
@@ -724,37 +726,36 @@ GLOBAL_VAR_INIT(traitor_reputation_event_round, 0)
 	SIGNAL_HANDLER
 	last_attacker_ckey = attacker?.ckey
 
-/datum/traitor_reputation_action_tracker/proc/on_target_damage(datum/source, damage, damagetype, def_zone)
+/datum/traitor_reputation_action_tracker/proc/on_target_damage_applied(datum/source, damage, damagetype, requested_zone, actual_zone)
 	SIGNAL_HANDLER
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
-	var/datum/mind/owner_mind = owner?.owner
-	if(!contract || last_attacker_ckey != owner_mind?.key)
+	if(!contract || !owner?.owner?.key || last_attacker_ckey != owner.owner.key)
 		return
 	if(contract.contract_type == "injure_zone")
-		if(def_zone != contract.required_zone || damagetype != contract.required_damage_type || damage <= 0)
+		var/damage_zone = requested_zone ? requested_zone : actual_zone
+		if(damage_zone != contract.required_zone || damagetype != contract.required_damage_type || damage <= 0)
 			return
 		damage_progress += damage
 		if(damage_progress >= contract.required_damage)
 			complete_action()
-		return
-	if(damagetype != BRUTE)
-		return
-	if(damage <= 0)
-		return
-	if(contract.contract_type == "break_arm" && damage >= 15 && (def_zone == BODY_ZONE_L_ARM || def_zone == BODY_ZONE_R_ARM))
-		complete_action()
-	if(contract.contract_type == "break_leg" && damage >= 15 && (def_zone == BODY_ZONE_L_LEG || def_zone == BODY_ZONE_R_LEG))
+
+/datum/traitor_reputation_action_tracker/proc/on_target_stamina_critical(mob/living/carbon/human/source, attacker_ckey, attacker_time)
+	SIGNAL_HANDLER
+	var/datum/traitor_reputation_system/system = system_ref?.resolve()
+	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
+	var/datum/antagonist/traitor/owner = system?.get_owner()
+	if(contract?.contract_type == "knock_out" && owner?.owner?.key && (source.combat_flags & COMBAT_FLAG_HARD_STAMCRIT) && attacker_time == world.time && attacker_ckey == owner.owner.key && last_attacker_ckey == owner.owner.key)
 		complete_action()
 
-/datum/traitor_reputation_action_tracker/proc/on_target_unconscious(datum/source, amount, updating, ignore_canstun)
+/datum/traitor_reputation_action_tracker/proc/on_target_unconscious(mob/living/carbon/human/source, amount, updating, ignore_canstun)
 	SIGNAL_HANDLER
 	var/datum/traitor_reputation_system/system = system_ref?.resolve()
 	var/datum/traitor_reputation_contract/contract = contract_ref?.resolve()
 	var/datum/antagonist/traitor/owner = system?.get_owner()
 	var/datum/mind/owner_mind = owner?.owner
-	if(contract?.contract_type == "knock_out" && amount >= 30 && last_attacker_ckey == owner_mind?.key)
+	if(contract?.contract_type == "knock_out" && (source.combat_flags & COMBAT_FLAG_HARD_STAMCRIT) && source.lastattacker_time == world.time && source.lastattackerckey == owner_mind?.key && last_attacker_ckey == owner_mind?.key)
 		complete_action()
 
 /datum/traitor_reputation_action_tracker/proc/on_target_death(mob/living/target, gibbed)

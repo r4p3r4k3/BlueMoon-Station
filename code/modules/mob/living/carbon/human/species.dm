@@ -2549,6 +2549,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	if(!H)
 		return
 	// BLUEMOON EDIT END
+	var/requested_damage_zone = def_zone
+	if(isbodypart(def_zone))
+		var/obj/item/bodypart/requested_bodypart = def_zone
+		requested_damage_zone = requested_bodypart.body_zone
 	SEND_SIGNAL(H, COMSIG_MOB_APPLY_DAMAGE, damage, damagetype, def_zone, wound_bonus, bare_wound_bonus, sharpness) // make sure putting wound_bonus here doesn't screw up other signals or uses for this signal
 	var/hit_percent = (100-(blocked+armor))/100
 	hit_percent = (hit_percent * (100-H.physiology.damage_resistance))/100
@@ -2573,6 +2577,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				return FALSE
 			BP = H.bodyparts[1]
 
+	var/applied_damage = 0
+	var/applied_damage_zone
 	switch(damagetype)
 		if(BRUTE)
 			H.damageoverlaytemp = 20
@@ -2587,21 +2593,30 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				apply_damage(damage, damagetype = STAMINA)
 				return
 			if(BP)
+				var/brute_damage_before = BP.brute_dam
 				if(BP.receive_damage(damage_amount, 0, wound_bonus = wound_bonus, bare_wound_bonus = bare_wound_bonus, sharpness = sharpness, can_dismember = can_dismember))
 					H.update_damage_overlays()
+				applied_damage = max(BP.brute_dam - brute_damage_before, 0)
+				applied_damage_zone = BP.body_zone
 			//BLUEMOON EDIT START
 			else//no bodypart, we deal damage with a more general method.
+				var/brute_damage_before = H.getBruteLoss()
 				H.adjustBruteLoss(damage_amount)
+				applied_damage = max(H.getBruteLoss() - brute_damage_before, 0)
 			//BLUEMOON EDIT END
 		if(BURN)
 			H.damageoverlaytemp = 20
 			var/damage_amount = forced ? damage : damage * hit_percent * burnmod * H.physiology.burn_mod * H.physiology.heretic_ascension_mod
 			var/burn_before = H.getFireLoss()
 			if(BP)
+				var/part_burn_before = BP.burn_dam
 				if(BP.receive_damage(0, damage_amount, wound_bonus = wound_bonus, bare_wound_bonus = bare_wound_bonus, sharpness = sharpness, can_dismember = can_dismember))
 					H.update_damage_overlays()
+				applied_damage = max(BP.burn_dam - part_burn_before, 0)
+				applied_damage_zone = BP.body_zone
 			else
 				H.adjustFireLoss(damage_amount)
+				applied_damage = max(H.getFireLoss() - burn_before, 0)
 			H.burn_blood(H.getFireLoss() - burn_before)
 		if(TOX)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.tox_mod
@@ -2615,16 +2630,23 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(STAMINA)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.stamina_mod * H.physiology.heretic_stamina_mod
 			if(BP)
+				var/part_stamina_before = BP.stamina_dam
 				if(damage > 0 ? BP.receive_damage(0, 0, damage_amount) : BP.heal_damage(0, 0, abs(damage * hit_percent * H.physiology.stamina_mod * H.physiology.heretic_stamina_mod), only_robotic = FALSE, only_organic = FALSE))
 					H.update_stamina()
+				applied_damage = max(BP.stamina_dam - part_stamina_before, 0)
+				applied_damage_zone = BP.body_zone
 			else
+				var/stamina_before = H.getStaminaLoss()
 				H.adjustStaminaLoss(damage_amount)
+				applied_damage = max(H.getStaminaLoss() - stamina_before, 0)
 		if(BRAIN)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.brain_mod
 			H.adjustOrganLoss(ORGAN_SLOT_BRAIN, damage_amount)
 		if(LUST_DAMAGE)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.get_lust_tolerance() / 100
 			H.handle_post_sex(damage_amount, null, null)
+	if(damagetype == BRUTE || damagetype == BURN || damagetype == STAMINA)
+		SEND_SIGNAL(H, COMSIG_LIVING_DAMAGE_APPLIED, applied_damage, damagetype, requested_damage_zone, applied_damage_zone)
 	return TRUE
 
 /datum/species/proc/on_hit(obj/item/projectile/P, mob/living/carbon/human/H)
