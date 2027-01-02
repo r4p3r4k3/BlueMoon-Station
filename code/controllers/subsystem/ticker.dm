@@ -189,6 +189,8 @@ SUBSYSTEM_DEF(ticker)
 	return ..()
 
 /datum/controller/subsystem/ticker/fire()
+	if(SSstation.farweb?.loading)
+		return
 	switch(current_state)
 		if(GAME_STATE_STARTUP)
 			if(Master.initializations_finished_with_no_players_logged_in)
@@ -238,7 +240,7 @@ SUBSYSTEM_DEF(ticker)
 
 			if(start_immediately)
 				timeLeft = 0
-			if(!modevoted)
+			if(!modevoted && !SSstation.farweb?.active)
 				var/forcemode = CONFIG_GET(string/force_gamemode)
 				if(forcemode)
 					force_gamemode(forcemode)
@@ -314,8 +316,14 @@ SUBSYSTEM_DEF(ticker)
 	var/init_start = world.timeofday
 	if(emergency_swap >= 10)
 		force_gamemode("Extended")	// If everything fails extended does not have hard requirements for starting, could be changed if needed.
+	if(SSstation.farweb?.active)
+		// Купленный сценарий закрепляет Extended, даже если после оплаты режим изменили вручную.
+		GLOB.master_mode = ROUNDTYPE_EXTENDED
 	sync_round_type_from_master_mode()
-	mode = config.pick_mode(GLOB.master_mode)
+	if(SSstation.farweb?.active)
+		mode = new /datum/game_mode/extended/announced
+	else
+		mode = config.pick_mode(GLOB.master_mode)
 	if(!mode.can_start())
 		to_chat(world, "<B>Unable to start [mode.name].</B> Not enough players, [mode.required_players] players and [mode.required_enemies] eligible antagonists needed. Reverting to pre-game lobby.")
 		qdel(mode)

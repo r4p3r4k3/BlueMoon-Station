@@ -191,8 +191,12 @@
 	H.dna.species.before_equip_job(src, H, visualsOnly)
 
 	var/datum/outfit/job/O = outfit_override || outfit
+	var/datum/outfit/job/scenario_outfit
+	if(!outfit_override && SSstation.farweb?.active)
+		scenario_outfit = SSstation.farweb.create_outfit(src)
 	if(O)
-		H.equipOutfit(O, visualsOnly, preference_source) //mob doesn't have a client yet.
+		H.equipOutfit(scenario_outfit || O, visualsOnly, preference_source)
+	QDEL_NULL(scenario_outfit)
 
 	H.dna.species.after_equip_job(src, H, visualsOnly)
 
@@ -334,6 +338,8 @@
 			C.assignment = J.title
 			if(preference_source && preference_source.prefs && preference_source.prefs.alt_titles_preferences[J.title])
 				C.custom_job = preference_source.prefs.alt_titles_preferences[J.title]
+			if(SSstation.farweb?.active)
+				C.custom_job = SSstation.farweb.role_titles[J.title] || J.title
 		C.update_label()
 
 		if(J && J.title != "Stowaway") //SPLURT EDIT
@@ -351,6 +357,8 @@
 				new_job = preference_source.prefs.alt_titles_preferences[J.title]
 			else
 				new_job = J.title
+		if(J && SSstation.farweb?.active)
+			new_job = SSstation.farweb.role_titles[J.title] || J.title
 		PDA.update_label(H.real_name, new_job)
 		if(preference_source)
 			PDA.update_style(preference_source)

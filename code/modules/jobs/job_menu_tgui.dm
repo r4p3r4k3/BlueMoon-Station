@@ -249,6 +249,8 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 		var/display_title = job_datum.title
 		if(prefs.alt_titles_preferences[job_datum.title])
 			display_title = prefs.alt_titles_preferences[job_datum.title]
+		if(SSstation.farweb?.active)
+			display_title = SSstation.farweb.role_titles[job_datum.title] || display_title
 		entry["displayTitle"] = display_title
 
 	if(length(job_datum.alt_titles))

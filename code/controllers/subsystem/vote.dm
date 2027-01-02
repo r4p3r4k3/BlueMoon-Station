@@ -715,6 +715,9 @@ SUBSYSTEM_DEF(vote)
 	return TRUE
 
 /datum/controller/subsystem/vote/proc/initiate_vote(vote_type, initiator_key, display = display_votes, votesystem = PLURALITY_VOTING, forced = FALSE,vote_time = -1, roundtype_runoff_second_ballot = FALSE, replacing_active_vote = FALSE)//CIT CHANGE - adds display argument to votes to allow for obfuscated votes
+	if((SSstation.farweb?.active || SSstation.farweb?.loading) && (vote_type in list("roundtype", "gamemode", "dynamic", "mode tiers")))
+		to_chat(usr, span_warning("Для сценария Farweb закреплён Extended. Смена режима на этот раунд недоступна."))
+		return FALSE
 	if(mode && !replacing_active_vote)
 		return FALSE
 	if(!mode || replacing_active_vote)
@@ -986,6 +989,8 @@ SUBSYSTEM_DEF(vote)
 /datum/controller/subsystem/vote/proc/roundtype_vote_block_reason()
 	if(SSticker.current_state != GAME_STATE_PREGAME)
 		return "Голосование за режим игры можно начать только в лобби, до начала раунда."
+	if(SSstation.farweb?.active || SSstation.farweb?.loading)
+		return "Для сценария Farweb закреплён Extended. Смена режима на этот раунд недоступна."
 	if(SSticker.timeLeft < 0)
 		return "Начало раунда отложено, голосование за режим игры сейчас недоступно."
 	if(isnull(SSticker.timeLeft) || SSticker.timeLeft - ROUNDTYPE_VOTE_END_PENALTY <= 0)

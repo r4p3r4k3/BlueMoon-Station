@@ -122,6 +122,7 @@
 	SSstation.record_metashop_aspect_purchase(selected_trait)
 	SSstation.setup_trait(selected_trait)
 	var/choice = initial(selected_trait.metashop_name) || initial(selected_trait.name)
+	SSstation.announce_metashop_aspect_purchase(C.ckey, choice)
 	to_chat(buyer, span_notice("Выбран аспект <b>[choice]</b> за [cost] М$."))
 	message_admins("[key_name_admin(C)] добавил аспект [choice] за [cost] М$.")
 	name = "[name]: [choice]"

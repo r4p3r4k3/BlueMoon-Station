@@ -60,6 +60,17 @@
 			"purchaseBlock" = SSstation.metashop_aspect_trait_purchase_block(trait_path),
 			"sprite" = sprites.icon_class_name(sprites.sprite_id(trait_path)),
 		))
+	if(!SSstation.farweb?.active && !SSstation.farweb?.load_failed)
+		var/datum/farweb_scenario/scenario_type = /datum/farweb_scenario
+		aspects += list(list(
+			"id" = "[scenario_type]",
+			"name" = initial(scenario_type.aspect_title),
+			"desc" = "Экспериментальная адаптация города Farweb: восемь этажей, караванный двор, тематические должности, одежда и ремёсла BlueMoon. Сохраняет персонажей и расы. Доступно только в Extended после завершения выбора режима. Успешная покупка закрепляет Extended на этот раунд. До начала раунда заменяет станцию на Golden River, обновляет должности и объявляется в OOC. Загружается в текущем лобби без перезапуска; требует дополнительной памяти. Перед загрузкой проверяется запас адресного пространства: нужно 1800 МБ. При недоступном замере покупка отклоняется. Выбирается до других покупок аспектов и действует до конца смены. Не все оригинальные механики перенесены; список ограничений есть в путеводителе.",
+			"cost" = initial(scenario_type.cost),
+			"majorHazard" = FALSE,
+			"purchaseBlock" = SSstation.farweb_purchase_block(owner?.ckey),
+			"sprite" = sprites.icon_class_name(sprites.sprite_id(/datum/station_trait/lucky_winner)),
+		))
 	return aspects
 
 /datum/metadollar_shop/ui_static_data(mob/user)
@@ -85,7 +96,7 @@
 	. = ..()
 	if(.)
 		return
-	if(!owner?.prefs)
+	if(!owner?.prefs || usr?.client != owner)
 		return TRUE
 	switch(action)
 		if("topup")
@@ -104,6 +115,9 @@
 			var/id = params?["id"]
 			if(active_catalog != METADOLLAR_CATALOG_ASPECTS || !istext(id))
 				return FALSE
+			if(id == "[/datum/farweb_scenario]")
+				SSstation.purchase_farweb(owner)
+				return TRUE
 			var/datum/metadollar_shop_item/force_aspect/purchase = new
 			purchase.purchase_trait(owner, text2path(id))
 			qdel(purchase)
