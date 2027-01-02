@@ -95,6 +95,10 @@ PROCESSING_SUBSYSTEM_DEF(station)
 
 /// Shared by the shop display and the purchase transaction.
 /datum/controller/subsystem/processing/station/proc/metashop_aspect_purchase_block(buyer_ckey)
+	if(farweb?.loading)
+		return "Подождите завершения загрузки Golden River"
+	if(farweb?.active)
+		return "На эту смену уже выбран сценарий Golden River"
 	if(!trait_purchases_open())
 		return "Доступно только до начала раунда"
 	if(buyer_ckey in metashop_aspect_buyers)
@@ -102,6 +106,21 @@ PROCESSING_SUBSYSTEM_DEF(station)
 	if(length(metashop_aspect_buyers) >= METASHOP_ASPECT_ROUND_LIMIT)
 		return "Лимит покупок на смену исчерпан"
 	return null
+
+// В лобби mode ещё не создан: проверяем окончательный выбор, а не старый datum режима.
+/datum/controller/subsystem/processing/station/proc/farweb_mode_block()
+	if(GLOB.master_mode != ROUNDTYPE_EXTENDED)
+		return "Farweb доступен только в режиме Extended"
+	if(!SSticker.modevoted || (SSvote.mode in list("roundtype", "gamemode", "dynamic", "mode tiers")))
+		return "Дождитесь завершения выбора режима Extended"
+	return null
+
+/datum/controller/subsystem/processing/station/proc/farweb_purchase_block(buyer_ckey)
+	return metashop_aspect_purchase_block(buyer_ckey) || farweb_mode_block() || (length(metashop_aspect_buyers) ? "Сценарий нужно выбирать до других покупок аспектов на эту смену" : null)
+
+// Системное объявление идёт всем подключениям и попадает во вкладку OOC.
+/datum/controller/subsystem/processing/station/proc/announce_metashop_aspect_purchase(buyer_ckey, aspect_title)
+	to_chat(world, span_ooc("<b>OOC — Объявление:</b> Игрок [html_encode(buyer_ckey)] приобрёл аспект «[html_encode(aspect_title)]»!"), type = "ooc")
 
 /datum/controller/subsystem/processing/station/proc/metashop_aspect_hazard_block(datum/station_trait/trait_path)
 	if(!initial(trait_path.metashop_major_hazard))

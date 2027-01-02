@@ -203,6 +203,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	var/show_nsfw = client?.prefs?.bm_lobby_show_nsfw || FALSE
 
 	parts += SStitle_bm?.lobby_html || BM_DEFAULT_LOBBY_HTML_PREAMBLE
+	if(SSstation.farweb?.active)
+		parts += SSstation.farweb.lobby_html
 
 	parts += {"<img id="bm-bg" class="bg" src="[background_file]" alt="">"}
 	// статические части (overlay, toasts, toggle-btn) из кеша подсистемы

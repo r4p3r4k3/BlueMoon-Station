@@ -1,0 +1,31 @@
+<style>
+/* Мрачная заставка сценария; анимация и внешние изображения не требуются. */
+html, body { background: #080707 !important; }
+#bm-bg, #bm-bg-video, #bm-video, .bg { visibility: hidden !important; }
+#bm-overlay {
+  background: radial-gradient(ellipse at 32% 38%, #40342c 0%, #151212 38%, #050505 85%) !important;
+}
+#farweb-silhouette {
+  position: fixed; inset: 16% 30% 0 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, #100d0d, #030303 65%);
+  clip-path: polygon(0 80%, 8% 76%, 8% 51%, 11% 51%, 11% 47%, 14% 47%,
+    14% 51%, 17% 51%, 17% 72%, 27% 68%, 27% 36%, 30% 36%, 30% 31%,
+    33% 31%, 33% 36%, 36% 36%, 36% 58%, 43% 58%, 43% 21%, 45% 21%,
+    49% 9%, 53% 21%, 55% 21%, 55% 58%, 64% 58%, 64% 39%, 67% 39%,
+    67% 34%, 70% 34%, 70% 39%, 73% 39%, 73% 68%, 84% 72%,
+    84% 49%, 87% 49%, 87% 44%, 90% 44%, 90% 49%, 93% 49%, 93% 78%,
+    100% 83%, 100% 100%, 0 100%);
+}
+#bm-sidebar { background: rgba(14, 10, 10, .97) !important; border-color: #644538 !important; }
+body .bm-btn, body.style-bluemoon .bm-btn { color: #c6b4a0 !important; text-shadow: none !important; }
+body .bm-btn:hover, body.style-bluemoon .bm-btn:hover { background: #35211d !important; color: #f0d7b6 !important; }
+.bm-title-text { font-size: 0 !important; text-shadow: none !important; }
+.bm-title-text::after { content: 'GOLDEN RIVER'; display: block; font: 26px Georgia, serif; letter-spacing: 4px; color: #c2a486; }
+.bm-subtitle-text { font-size: 0 !important; }
+.bm-subtitle-text::after { content: 'ПУТЬ В СТАРЫЙ МИР'; font: 11px Georgia, serif; letter-spacing: 2px; color: #9b7668; }
+#bm-toggle-btn, #bm-settings-panel { background: #1a1111 !important; border-color: #644538 !important; }
+#bm-settings-btn { color: #b69d86 !important; }
+#farweb-caption { position: fixed; bottom: 7%; left: 5%; right: 36%; z-index: 4; color: #b39e88; font: 18px Georgia, serif; letter-spacing: 2px; pointer-events: none; }
+</style>
+<div id="farweb-silhouette" aria-hidden="true"></div>
+<div id="farweb-caption">За воротами начинается другая история.</div>

@@ -1,0 +1,501 @@
+source	target	result	occurrences
+/obj/item/weapon/storage/toolbox/electrical	/obj/item/storage/box	analogue	1
+/obj/item/weapon/storage/toolbox/mechanical	/obj/item/storage/box	analogue	1
+/obj/item/weapon/surgery_tool/bonegel	/obj/structure/farweb_relic	unported_prop	5
+/obj/item/weapon/surgery_tool/bonesetter	/obj/structure/farweb_relic	unported_prop	5
+/obj/item/weapon/surgery_tool/circular_saw	/obj/structure/farweb_relic	unported_prop	6
+/obj/item/weapon/surgery_tool/disinfectant	/obj/structure/farweb_relic	unported_prop	4
+/obj/item/weapon/surgery_tool/hemostat	/obj/structure/farweb_relic	unported_prop	3
+/obj/item/weapon/surgery_tool/retractor	/obj/structure/farweb_relic	unported_prop	5
+/obj/item/weapon/surgery_tool/scalpel	/obj/structure/farweb_relic	unported_prop	6
+/obj/item/weapon/surgery_tool/speculum	/obj/structure/farweb_relic	unported_prop	4
+/obj/item/weapon/surgery_tool/surgicaldrill	/obj/structure/farweb_relic	unported_prop	5
+/obj/item/weapon/surgery_tool/suture	/obj/structure/farweb_relic	unported_prop	9
+/obj/item/weapon/tank/emergency_oxygen	/obj/structure/farweb_relic	unported_prop	2
+/obj/item/weapon/tank/oxygen	/obj/structure/farweb_relic	unported_prop	2
+/obj/item/weapon/throwingknife	/obj/item/kitchen/knife/combat	analogue	2
+/obj/item/weapon/throwingknife/silver	/obj/item/kitchen/knife/combat	analogue	24
+/obj/item/weapon/tray	/obj/structure/farweb_relic	unported_prop	8
+/obj/item/weapon/whip	/obj/item/melee/chainofcommand	explicit	10
+/obj/item/weapon/wirecutters	/obj/item/wirecutters	legacy_path	4
+/obj/item/weapon/wrench	/obj/item/wrench	legacy_path	3
+/obj/machinery/artemis/random	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/artemis/randomico	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/atmospherics/pipe/simple		service_or_decoration	13
+/obj/machinery/body_scanconsole	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/bodyscanner	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/bodyscanner/blue	/obj/structure/farweb_relic	unported_prop	5
+/obj/machinery/camera	/obj/machinery/camera	existing	43
+/obj/machinery/camera/autoname	/obj/machinery/camera/autoname	existing	21
+/obj/machinery/charon	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/chem_master	/obj/machinery/chem_master	existing	2
+/obj/machinery/chem_master/holy_altar	/obj/structure/farweb_relic	unported_prop	6
+/obj/machinery/computer/arcade	/obj/machinery/computer/arcade	existing	1
+/obj/machinery/computer/communications	/obj/machinery/computer/communications	existing	1
+/obj/machinery/computer/forensic_scanning/detective	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/incarn	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/incarn_button	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/meister	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/merchant_button	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/computer/secure_data/detective_computer	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/security/wooden_tv	/obj/machinery/computer/security/wooden_tv	existing	3
+/obj/machinery/computer/sellbreaker	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/soulbreaker	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/supplycomp	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/computer/telecomms/monitor	/obj/machinery/computer/telecomms/monitor	existing	1
+/obj/machinery/computer/telecomms/server	/obj/machinery/computer/telecomms/server	existing	1
+/obj/machinery/computer/teleporter	/obj/machinery/computer/teleporter	existing	2
+/obj/machinery/computerVendor/bookkeeper	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/computerVendor/smith	/obj/structure/farweb_relic	unported_prop	3
+/obj/machinery/confession_machine	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/conveyor	/obj/machinery/conveyor	existing	10
+/obj/machinery/conveyor_switch/oneway	/obj/machinery/conveyor_switch/oneway	existing	1
+/obj/machinery/disposal	/obj/structure/closet/crate/wooden	explicit	16
+/obj/machinery/disposal/deliveryChute	/obj/structure/closet/crate/wooden	explicit	1
+/obj/machinery/door/airlock/brothel	/obj/structure/mineral_door/wood	analogue	31
+/obj/machinery/door/airlock/brothel/innkeep	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/brothel/innkeep/_1	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/brothel/innkeep/_2	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/brothel/innkeep/_3	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/brothel/miniwar	/obj/structure/mineral_door/wood	analogue	4
+/obj/machinery/door/airlock/command	/obj/machinery/door/airlock/command	existing	8
+/obj/machinery/door/airlock/glass_medicalheart	/obj/structure/mineral_door/wood	analogue	19
+/obj/machinery/door/airlock/maintenance	/obj/machinery/door/airlock/maintenance	existing	16
+/obj/machinery/door/airlock/maintenance1	/obj/structure/mineral_door/wood	analogue	4
+/obj/machinery/door/airlock/multi_tile/noble	/obj/structure/mineral_door/wood	analogue	9
+/obj/machinery/door/airlock/multi_tile/noble/church	/obj/structure/mineral_door/wood	analogue	3
+/obj/machinery/door/airlock/orbital/gates/ex/_1	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/orbital/gates/ex/_2	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/orbital/gates/ex/_3	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/orbital/gates/ins/_1	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/orbital/gates/ins/_2	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/orbital/gates/ins/_3	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/orbital/gates/magma	/obj/structure/mineral_door/wood	analogue	9
+/obj/machinery/door/airlock/orbital/gates/magma/trap_door	/obj/structure/mineral_door/wood	analogue	5
+/obj/machinery/door/airlock/security	/obj/machinery/door/airlock/security	existing	16
+/obj/machinery/door/airlock/transgates/ins/_1	/obj/structure/mineral_door/wood	analogue	3
+/obj/machinery/door/airlock/transgates/ins/_2	/obj/structure/mineral_door/wood	analogue	3
+/obj/machinery/door/airlock/transgates/ins/_3	/obj/structure/mineral_door/wood	analogue	3
+/obj/machinery/door/airlock/transgates/ins/merchant/_1	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/transgates/ins/merchant/_2	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/airlock/transgates/ins/merchant/_3	/obj/structure/mineral_door/wood	analogue	1
+/obj/machinery/door/poddoor/shutters	/obj/machinery/door/poddoor/shutters	existing	13
+/obj/machinery/door/poddoor/shutters/preopen	/obj/machinery/door/poddoor/shutters/preopen	existing	12
+/obj/machinery/door/window/northright	/obj/machinery/door/window/northright	existing	3
+/obj/machinery/door/window/southright	/obj/machinery/door/window/southright	existing	3
+/obj/machinery/door_control	/obj/machinery/door_control	existing	6
+/obj/machinery/elevator_button	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/emergency_room	/obj/structure/farweb_relic	unported_prop	20
+/obj/machinery/floodbutton	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/floodlights	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/food_machine	/obj/structure/farweb_relic	unported_prop	17
+/obj/machinery/gibber	/obj/machinery/gibber	existing	4
+/obj/machinery/glowshroom	/obj/structure/glowshroom	analogue	9
+/obj/machinery/information_terminal	/obj/structure/farweb_relic	unported_prop	3
+/obj/machinery/information_terminal/east	/obj/structure/farweb_relic	unported_prop	8
+/obj/machinery/information_terminal/north	/obj/structure/farweb_relic	unported_prop	18
+/obj/machinery/information_terminal/south	/obj/structure/farweb_relic	unported_prop	7
+/obj/machinery/information_terminal/west	/obj/structure/farweb_relic	unported_prop	6
+/obj/machinery/iv_drip	/obj/machinery/iv_drip	existing	2
+/obj/machinery/juicer	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/key_card/g/gateex	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/key_card/g/gatein	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/key_card/g/magma	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/key_card/g/magma/Trem/Station	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/key_card/g/magma/turret	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lamppost	/obj/structure/farweb_relic	unported_prop	12
+/obj/machinery/lifeweb/altarL	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lifeweb/altarR	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lifeweb/bath	/obj/structure/farweb_relic	unported_prop	3
+/obj/machinery/lifeweb/control	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lifeweb/decor	/obj/structure/farweb_relic	unported_prop	3
+/obj/machinery/lifeweb/ladder	/obj/structure/farweb_relic	unported_prop	3
+/obj/machinery/lifeweb/pillar/left	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lifeweb/pillar/right	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lifeweb/pillarr/p2	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/light	/obj/machinery/light	existing	94
+/obj/machinery/light/small	/obj/machinery/light/small	existing	63
+/obj/machinery/light/small/amarelosangue	/obj/structure/farweb_lamp	analogue	16
+/obj/machinery/light/small/amarelosangue/weak	/obj/structure/farweb_lamp	analogue	2
+/obj/machinery/light/small/artemis/basic	/obj/structure/farweb_lamp	analogue	6
+/obj/machinery/light/small/artemis/basic/blue	/obj/structure/farweb_lamp	analogue	10
+/obj/machinery/light/small/artemis/basic/green	/obj/structure/farweb_lamp	analogue	5
+/obj/machinery/light/small/artemis/basic/red	/obj/structure/farweb_lamp	analogue	15
+/obj/machinery/light/small/artemis/tube	/obj/structure/farweb_lamp	analogue	1
+/obj/machinery/light/small/artemis/tube/blue	/obj/structure/farweb_lamp	analogue	25
+/obj/machinery/light/small/artemis/tube/shinebright	/obj/structure/farweb_lamp	analogue	2
+/obj/machinery/light/small/artemis/tube/shinebrighter	/obj/structure/farweb_lamp	analogue	1
+/obj/machinery/light/small/blue	/obj/structure/farweb_lamp	analogue	9
+/obj/machinery/light/small/blue/weak	/obj/structure/farweb_lamp	analogue	5
+/obj/machinery/light/small/green	/obj/structure/farweb_lamp	analogue	23
+/obj/machinery/light/small/green/weak	/obj/structure/farweb_lamp	analogue	6
+/obj/machinery/light/small/mijadablue	/obj/structure/farweb_lamp	analogue	10
+/obj/machinery/light/small/mijadablue/weak	/obj/structure/farweb_lamp	analogue	2
+/obj/machinery/light/small/mijadaroxo	/obj/structure/farweb_lamp	analogue	3
+/obj/machinery/light/small/purple	/obj/structure/farweb_lamp	analogue	1
+/obj/machinery/light/small/red	/obj/machinery/light/small/red	existing	73
+/obj/machinery/light/small/redr	/obj/structure/farweb_lamp	analogue	3
+/obj/machinery/lwvend	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/lwvend/innvend	/obj/structure/farweb_relic	unported_prop	3
+/obj/machinery/lwvend/onion	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/lwvend/sanctuary	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/microwave	/obj/machinery/microwave	existing	3
+/obj/machinery/microwave/north	/obj/structure/farweb_relic	unported_prop	8
+/obj/machinery/obol_give	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/optable	/obj/structure/table/optable	explicit	7
+/obj/machinery/organ_seller	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/party/musicwriter/diabolic_machine	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/party/turntable	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/porta_turret	/obj/machinery/porta_turret	existing	1
+/obj/machinery/portable_atmospherics/hydroponics/soil	/obj/machinery/hydroponics/soil	explicit	3
+/obj/machinery/redemption_machine	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/redemption_machine/ore	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/redlamp	/obj/structure/farweb_lamp	analogue	31
+/obj/machinery/redlamp/nightlight	/obj/structure/farweb_lamp	analogue	12
+/obj/machinery/shielding/capacitor	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/shielding/energyconverter	/obj/structure/farweb_relic	unported_prop	1
+/obj/machinery/shower	/obj/machinery/shower	existing	28
+/obj/machinery/slotmachine	/obj/structure/farweb_relic	unported_prop	2
+/obj/machinery/soulbreaker_light	/obj/structure/farweb_relic	unported_prop	4
+/obj/machinery/status_display	/obj/machinery/status_display	existing	8
+/obj/machinery/suit_storage_unit/soulbreaker_unit	/obj/structure/farweb_relic	unported_prop	5
+/obj/machinery/suit_storage_unit/tribunal_unit	/obj/structure/farweb_relic	unported_prop	8
+/obj/machinery/telecomms/allinone	/obj/machinery/telecomms/allinone/farweb	explicit	1
+/obj/machinery/telecomms/broadcaster/preset_left		service_or_decoration	1
+/obj/machinery/telecomms/broadcaster/preset_right		service_or_decoration	1
+/obj/machinery/telecomms/bus/preset_cent		service_or_decoration	1
+/obj/machinery/telecomms/bus/preset_four		service_or_decoration	1
+/obj/machinery/telecomms/bus/preset_one		service_or_decoration	1
+/obj/machinery/telecomms/bus/preset_three		service_or_decoration	1
+/obj/machinery/telecomms/bus/preset_two		service_or_decoration	1
+/obj/machinery/telecomms/hub/preset		service_or_decoration	1
+/obj/machinery/telecomms/hub/preset_cent		service_or_decoration	1
+/obj/machinery/telecomms/processor/preset_cent		service_or_decoration	1
+/obj/machinery/telecomms/processor/preset_four		service_or_decoration	1
+/obj/machinery/telecomms/processor/preset_one		service_or_decoration	1
+/obj/machinery/telecomms/processor/preset_three		service_or_decoration	1
+/obj/machinery/telecomms/processor/preset_two		service_or_decoration	1
+/obj/machinery/telecomms/receiver/preset_left		service_or_decoration	1
+/obj/machinery/telecomms/receiver/preset_right		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/centcom		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/luna/desk1		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/luna/desk2		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/luna/desk3		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/luna/desk4		service_or_decoration	2
+/obj/machinery/telecomms/relay/preset/luna/desk5		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/luna/desk6		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/mining		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/ruskie		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/station		service_or_decoration	1
+/obj/machinery/telecomms/relay/preset/telecomms		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/centcomm		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/command		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/common		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/engineering		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/medical		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/science		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/security		service_or_decoration	1
+/obj/machinery/telecomms/server/presets/supply		service_or_decoration	1
+/obj/machinery/teleport/hub	/obj/machinery/teleport/hub	existing	2
+/obj/machinery/teleport/station	/obj/machinery/teleport/station	existing	2
+/obj/machinery/turret	/obj/structure/farweb_relic	unported_prop	5
+/obj/machinery/turretcover	/obj/structure/farweb_relic	unported_prop	5
+/obj/machinery/turretid	/obj/machinery/turretid	existing	1
+/obj/machinery/vending/engineering	/obj/machinery/vending/engineering	existing	1
+/obj/machinery/vending/security	/obj/machinery/vending/security	existing	1
+/obj/machinery/vending/snack	/obj/machinery/vending/snack	existing	1
+/obj/machinery/wall_light	/obj/structure/farweb_relic	unported_prop	12
+/obj/machinery/web_recharger	/obj/machinery/recharger	analogue	9
+/obj/multiz/ladder	/obj/structure/ladder/farweb	stairs	15
+/obj/multiz/stairs/active	/obj/structure/ladder/farweb	stairs	23
+/obj/multiz/stairs/active/bottom	/obj/structure/ladder/farweb	stairs	15
+/obj/multiz/stairs/active/bottom/wood	/obj/structure/ladder/farweb	stairs	51
+/obj/multiz/stairs/active/wood	/obj/structure/ladder/farweb	stairs	46
+/obj/multiz/stairs/enter	/obj/structure/ladder/farweb	stairs	67
+/obj/multiz/stairs/enter/bottom	/obj/structure/ladder/farweb	stairs	63
+/obj/reagent/WELL	/obj/structure/farweb_well	explicit	163
+/obj/structure/aibots	/obj/structure/farweb_relic	unported_prop	50
+/obj/structure/aibots/stronger	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/aibots/white	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/anvil	/obj/structure/farweb_anvil	explicit	7
+/obj/structure/babylon/floor	/obj/structure/farweb_relic	unported_prop	56
+/obj/structure/babylon/wall	/obj/structure/farweb_relic	unported_prop	45
+/obj/structure/back	/obj/structure/farweb_relic	unported_prop	14
+/obj/structure/barril	/obj/structure/farweb_relic	unported_prop	10
+/obj/structure/beatiful_carpet		service_or_decoration	273
+/obj/structure/beatiful_carpet9		service_or_decoration	42
+/obj/structure/bee_hive	/obj/structure/beebox	explicit	5
+/obj/structure/bigForgeDecor	/obj/structure/farweb_relic	unported_prop	16
+/obj/structure/bookcase	/obj/structure/bookcase	existing	40
+/obj/structure/bookcase/adult	/obj/structure/bookcase	analogue	1
+/obj/structure/bookcase/bus	/obj/structure/bookcase	analogue	2
+/obj/structure/bookcase/engi	/obj/structure/bookcase	analogue	2
+/obj/structure/bookcase/his	/obj/structure/bookcase	analogue	2
+/obj/structure/bookcase/sh	/obj/structure/bookcase	analogue	5
+/obj/structure/bridge_small	/obj/structure/lattice	analogue	2
+/obj/structure/bridge_small/end	/obj/structure/lattice	analogue	42
+/obj/structure/cable		service_or_decoration	6
+/obj/structure/campfire	/obj/structure/farweb_relic	unported_prop	2
+/obj/structure/closet	/obj/structure/closet	existing	5
+/obj/structure/closet/body_bag	/obj/structure/closet/body_bag	existing	2
+/obj/structure/closet/cabinet	/obj/structure/closet/cabinet	existing	33
+/obj/structure/closet/coffin	/obj/structure/closet/crate/wooden	analogue	23
+/obj/structure/closet/crate	/obj/structure/closet/crate	existing	47
+/obj/structure/closet/crate/crate1	/obj/structure/closet/crate/wooden	analogue	3
+/obj/structure/closet/crate/crate2	/obj/structure/closet/crate/wooden	analogue	8
+/obj/structure/closet/crate/freezer	/obj/structure/closet/crate/freezer	existing	16
+/obj/structure/closet/crate/lockpickable	/obj/structure/closet/crate/wooden	analogue	6
+/obj/structure/closet/crate/secure	/obj/structure/closet/crate/secure	existing	7
+/obj/structure/closet/emcloset	/obj/structure/closet/emcloset	existing	5
+/obj/structure/closet/firecloset	/obj/structure/closet/firecloset	existing	1
+/obj/structure/closet/firecloset/full	/obj/structure/closet/firecloset/full	existing	2
+/obj/structure/closet/lwfb/cabinet0	/obj/structure/closet/crate/wooden	analogue	9
+/obj/structure/closet/lwfb/portal	/obj/structure/closet/crate/wooden	analogue	61
+/obj/structure/closet/lwfb/witchcloset	/obj/structure/closet/crate/wooden	analogue	1
+/obj/structure/closet/lwfb/wooden	/obj/structure/closet/crate/wooden	analogue	5
+/obj/structure/closet/secure_closet/cargotech	/obj/structure/closet/crate/wooden	analogue	7
+/obj/structure/closet/secure_closet/inquisition	/obj/structure/closet/crate/wooden	analogue	5
+/obj/structure/closet/secure_closet/security	/obj/structure/closet/secure_closet/security	existing	9
+/obj/structure/closet/walllocker/emerglocker/east	/obj/structure/closet/crate/wooden	analogue	8
+/obj/structure/closet/walllocker/emerglocker/north	/obj/structure/closet/crate/wooden	analogue	3
+/obj/structure/closet/walllocker/emerglocker/south	/obj/structure/closet/crate/wooden	analogue	8
+/obj/structure/closet/walllocker/emerglocker/west	/obj/structure/closet/crate/wooden	analogue	10
+/obj/structure/coatrack	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/decor/sign	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/device/piano	/obj/structure/farweb_relic	unported_prop	4
+/obj/structure/disposaloutlet	/obj/structure/disposaloutlet	existing	2
+/obj/structure/disposalpipe/crossZ/down		service_or_decoration	4
+/obj/structure/disposalpipe/crossZ/up		service_or_decoration	12
+/obj/structure/disposalpipe/junction		service_or_decoration	6
+/obj/structure/disposalpipe/segment		service_or_decoration	359
+/obj/structure/disposalpipe/sortjunction		service_or_decoration	1
+/obj/structure/disposalpipe/trunk		service_or_decoration	17
+/obj/structure/door_protect	/obj/structure/mineral_door/wood	explicit	204
+/obj/structure/easel	/obj/structure/easel	existing	3
+/obj/structure/factory/shoemaking	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/filingcabinet/chestdrawer	/obj/structure/filingcabinet/chestdrawer	existing	1
+/obj/structure/fireplace	/obj/structure/farweb_lamp/hearth	explicit	150
+/obj/structure/fireplace/alt	/obj/structure/farweb_lamp/hearth	analogue	55
+/obj/structure/fireplace/alt/Old	/obj/structure/farweb_lamp/hearth	analogue	7
+/obj/structure/fireplace/alt2	/obj/structure/farweb_lamp/hearth	analogue	27
+/obj/structure/fireplace/hearth	/obj/structure/farweb_lamp/hearth	analogue	6
+/obj/structure/fireplace/hearth/lighted	/obj/structure/farweb_lamp/hearth	explicit	5
+/obj/structure/fireplace/wallplace/east	/obj/structure/farweb_lamp/hearth	analogue	6
+/obj/structure/fireplace/wallplace/north	/obj/structure/farweb_lamp/hearth	analogue	16
+/obj/structure/fireplace/wallplace/south	/obj/structure/farweb_lamp/hearth	analogue	3
+/obj/structure/fireplace/wallplace/west	/obj/structure/farweb_lamp/hearth	analogue	5
+/obj/structure/flora/pottedplant/goon/plant1	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/flora/pottedplant/goon/plant4	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/forja	/obj/structure/farweb_relic	unported_prop	7
+/obj/structure/gravemarker	/obj/structure/farweb_relic	unported_prop	12
+/obj/structure/gravemarker/cross	/obj/structure/farweb_relic	unported_prop	5
+/obj/structure/grille	/obj/structure/grille	existing	44
+/obj/structure/grille/reinforced	/obj/structure/grille	analogue	37
+/obj/structure/grille/reinforced/bars	/obj/structure/grille	explicit	60
+/obj/structure/grille/reinforced/bars/east	/obj/structure/grille	explicit	16
+/obj/structure/grille/reinforced/bars/north	/obj/structure/grille	analogue	1
+/obj/structure/grille/reinforced/bars/west	/obj/structure/grille	analogue	7
+/obj/structure/grille/reinforced/l	/obj/structure/grille	analogue	24
+/obj/structure/grille/reinforced/l/north	/obj/structure/grille	analogue	2
+/obj/structure/grille/reinforced/l/south	/obj/structure/grille	analogue	14
+/obj/structure/grille/reinforced/l/south/cemetary	/obj/structure/grille	analogue	36
+/obj/structure/grille/reinforced/l/southeast	/obj/structure/grille	analogue	31
+/obj/structure/grille/reinforced/l/west	/obj/structure/grille	analogue	8
+/obj/structure/kitchenspike	/obj/structure/kitchenspike	existing	1
+/obj/structure/lattice	/obj/structure/lattice	existing	33
+/obj/structure/leviathan_statue	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/lfwindow/stoneopen	/obj/structure/farweb_relic	unported_prop	43
+/obj/structure/lfwindow/stonewindow	/obj/structure/farweb_relic	unported_prop	35
+/obj/structure/lfwindow/stonewindowopen	/obj/structure/farweb_relic	unported_prop	4
+/obj/structure/lfwindow/woodenopen	/obj/structure/farweb_relic	unported_prop	14
+/obj/structure/lifeweb/grass	/obj/structure/farweb_relic	unported_prop	10
+/obj/structure/lifeweb/grass/glow	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/lifeweb/mushroom/glorbmushroom	/obj/structure/glowshroom	analogue	5
+/obj/structure/lifeweb/mushroom/meatshroom1	/obj/structure/glowshroom	analogue	2
+/obj/structure/lifeweb/mushroom/meatshroom2	/obj/structure/glowshroom	analogue	1
+/obj/structure/lifeweb/mushroom/meatshroom3	/obj/structure/glowshroom	analogue	1
+/obj/structure/lifeweb/mushroom/poisonous1	/obj/structure/glowshroom	analogue	3
+/obj/structure/lifeweb/mushroom/poisonous2	/obj/structure/glowshroom	analogue	2
+/obj/structure/lifeweb/mushroom/redcap	/obj/structure/glowshroom	analogue	1
+/obj/structure/lifeweb/mushroom/sadshroom1	/obj/structure/glowshroom	analogue	1
+/obj/structure/lifeweb/mushroom/sadshroom2	/obj/structure/glowshroom	analogue	1
+/obj/structure/lifeweb/mushroom/sadshroom3	/obj/structure/glowshroom	analogue	6
+/obj/structure/lifeweb/mushroom/sandshroom	/obj/structure/glowshroom	analogue	3
+/obj/structure/lifeweb/mushroom/stinkshroom	/obj/structure/glowshroom	analogue	2
+/obj/structure/lifeweb/s_stone/xsd		service_or_decoration	743
+/obj/structure/lifeweb/s_stone/xss		service_or_decoration	22
+/obj/structure/lifeweb/stairs	/obj/structure/ladder/farweb	stairs	10
+/obj/structure/lifeweb/stairs/down	/obj/structure/ladder/farweb	stairs	9
+/obj/structure/lifeweb/stairs/wooden	/obj/structure/ladder/farweb	stairs	13
+/obj/structure/lifeweb/stairs/wooden/down	/obj/structure/ladder/farweb	stairs	13
+/obj/structure/lifeweb/statue	/obj/structure/statue/sandstone/assistant	analogue	3
+/obj/structure/lifeweb/statue/angel	/obj/structure/statue/sandstone/assistant	analogue	6
+/obj/structure/lifeweb/statue/angel2	/obj/structure/statue/sandstone/assistant	analogue	29
+/obj/structure/lifeweb/statue/comatic	/obj/structure/statue/sandstone/assistant	analogue	3
+/obj/structure/lifeweb/statue/cthulhu	/obj/structure/statue/sandstone/assistant	analogue	7
+/obj/structure/lifeweb/statue/dummy	/obj/structure/statue/sandstone/assistant	analogue	17
+/obj/structure/lifeweb/statue/dummy/comicursed	/obj/structure/statue/sandstone/assistant	analogue	18
+/obj/structure/lifeweb/statue/flora/plant1	/obj/structure/statue/sandstone/assistant	analogue	1
+/obj/structure/lifeweb/statue/flora/plant2	/obj/structure/statue/sandstone/assistant	analogue	31
+/obj/structure/lifeweb/statue/gargoyle	/obj/structure/statue/sandstone/assistant	analogue	5
+/obj/structure/lifeweb/statue/gargoyle2	/obj/structure/statue/sandstone/assistant	analogue	9
+/obj/structure/lifeweb/statue/gargoyleba	/obj/structure/statue/sandstone/assistant	analogue	24
+/obj/structure/lifeweb/statue/green1	/obj/structure/statue/sandstone/assistant	analogue	8
+/obj/structure/lifeweb/statue/green2	/obj/structure/statue/sandstone/assistant	analogue	45
+/obj/structure/lifeweb/statue/green3	/obj/structure/statue/sandstone/assistant	analogue	15
+/obj/structure/lifeweb/statue/green4	/obj/structure/statue/sandstone/assistant	analogue	7
+/obj/structure/lifeweb/statue/guardian	/obj/structure/statue/sandstone/assistant	analogue	10
+/obj/structure/lifeweb/statue/pillar	/obj/structure/statue/sandstone/assistant	analogue	1
+/obj/structure/lifeweb/statue/pillar/fancy	/obj/structure/statue/sandstone/assistant	analogue	9
+/obj/structure/lifeweb/statue/pillar/fancy2	/obj/structure/statue/sandstone/assistant	analogue	2
+/obj/structure/lifeweb/statue/pillar/fancy3	/obj/structure/statue/sandstone/assistant	analogue	2
+/obj/structure/lifeweb/statue/statue6	/obj/structure/statue/sandstone/assistant	analogue	5
+/obj/structure/lifeweb/statue/statue7	/obj/structure/statue/sandstone/assistant	analogue	2
+/obj/structure/lifeweb/statue/wcross	/obj/structure/statue/sandstone/assistant	analogue	10
+/obj/structure/lifeweb/statue/well	/obj/structure/farweb_well	explicit	1
+/obj/structure/lifeweb/tallshroom	/obj/structure/glowshroom	analogue	4
+/obj/structure/millstone	/obj/machinery/reagentgrinder	explicit	3
+/obj/structure/mineral_door/metal	/obj/structure/mineral_door/wood	analogue	31
+/obj/structure/mineral_door/wood	/obj/structure/mineral_door/wood	existing	59
+/obj/structure/mineral_door/wood/_1	/obj/structure/mineral_door/wood	analogue	29
+/obj/structure/mineral_door/wood/_1/east	/obj/structure/mineral_door/wood	analogue	2
+/obj/structure/mineral_door/wood/_1/north	/obj/structure/mineral_door/wood	analogue	3
+/obj/structure/mineral_door/wood/_1/residencesHUMP	/obj/structure/mineral_door/wood	analogue	1
+/obj/structure/mineral_door/wood/_1/residencesONE	/obj/structure/mineral_door/wood	analogue	1
+/obj/structure/mineral_door/wood/_1/residencesTWO	/obj/structure/mineral_door/wood	analogue	1
+/obj/structure/mineral_door/wood/_1/south	/obj/structure/mineral_door/wood	analogue	1
+/obj/structure/mineral_door/wood/_1/west	/obj/structure/mineral_door/wood	analogue	1
+/obj/structure/mineral_door/wood/east	/obj/structure/mineral_door/wood	analogue	8
+/obj/structure/mineral_door/wood/north	/obj/structure/mineral_door/wood	analogue	2
+/obj/structure/mineral_door/wood/south	/obj/structure/mineral_door/wood	analogue	2
+/obj/structure/mineral_door/wood/west	/obj/structure/mineral_door/wood	analogue	1
+/obj/structure/miningcar	/obj/structure/farweb_relic	unported_prop	9
+/obj/structure/mirror/east	/obj/structure/mirror	analogue	10
+/obj/structure/mirror/north	/obj/structure/mirror	analogue	1
+/obj/structure/mirror/south	/obj/structure/mirror	analogue	2
+/obj/structure/mirror/west	/obj/structure/mirror	analogue	5
+/obj/structure/monkey_chamber	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/morgueplate	/obj/structure/sign	explicit	8
+/obj/structure/morgueslab	/obj/structure/table/optable	explicit	14
+/obj/structure/painting_machine	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/pendulum	/obj/structure/farweb_relic	unported_prop	19
+/obj/structure/pit	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/pit/closed/grave	/obj/structure/farweb_relic	unported_prop	8
+/obj/structure/portrait	/obj/structure/farweb_relic	unported_prop	13
+/obj/structure/rack	/obj/structure/rack	existing	30
+/obj/structure/rack/iron	/obj/structure/rack	analogue	27
+/obj/structure/rack/iron2	/obj/structure/rack	analogue	84
+/obj/structure/rack/lwtable	/obj/structure/table/wood	analogue	8
+/obj/structure/rack/lwtable/barontable/_1	/obj/structure/table/wood	analogue	18
+/obj/structure/rack/lwtable/barontable/_2	/obj/structure/table/wood	analogue	14
+/obj/structure/rack/lwtable/barontable/_3	/obj/structure/table/wood	analogue	4
+/obj/structure/rack/lwtable/reinftable	/obj/structure/table/wood	analogue	18
+/obj/structure/rack/lwtable/reinftable/end	/obj/structure/table/wood	analogue	7
+/obj/structure/rack/lwtable/reinftable/horizontal	/obj/structure/table/wood	analogue	151
+/obj/structure/rack/lwtable/reinftable/middle	/obj/structure/table/wood	analogue	15
+/obj/structure/rack/lwtable/reinftable3	/obj/structure/table/wood	analogue	21
+/obj/structure/rack/lwtable/stone	/obj/structure/table/wood	analogue	9
+/obj/structure/rack/lwtable/stone/s4	/obj/structure/table/wood	analogue	1
+/obj/structure/rack/lwtable/stone/s6	/obj/structure/table/wood	analogue	1
+/obj/structure/rack/lwtable/stone/s7	/obj/structure/table/wood	analogue	1
+/obj/structure/rack/lwtable/table1	/obj/structure/table/wood	analogue	74
+/obj/structure/rack/lwtable/table10end	/obj/structure/table/wood	analogue	110
+/obj/structure/rack/lwtable/table10thick	/obj/structure/table/wood	analogue	36
+/obj/structure/rack/lwtable/table2	/obj/structure/table/wood	analogue	19
+/obj/structure/rack/lwtable/table3	/obj/structure/table/wood	analogue	28
+/obj/structure/rack/lwtable/table4	/obj/structure/table/wood	analogue	5
+/obj/structure/rack/lwtable/table5	/obj/structure/table/wood	analogue	26
+/obj/structure/rack/lwtable/table6	/obj/structure/table/wood	analogue	25
+/obj/structure/rack/lwtable/table7	/obj/structure/table/wood	analogue	24
+/obj/structure/rack/lwtable/table8	/obj/structure/table/wood	analogue	18
+/obj/structure/rack/lwtable/table9_table	/obj/structure/table/wood	analogue	127
+/obj/structure/rack/lwtable/table9_tablemiddle	/obj/structure/table/wood	analogue	1
+/obj/structure/rack/lwtable/tabledreamer	/obj/structure/table/wood	analogue	4
+/obj/structure/rack/lwtable/tablewitch	/obj/structure/table/wood	analogue	16
+/obj/structure/railing	/obj/structure/railing	explicit	296
+/obj/structure/railing/fake	/obj/structure/railing	explicit	103
+/obj/structure/reagent_dispensers/fueltank	/obj/structure/reagent_dispensers/fueltank	existing	3
+/obj/structure/reagent_dispensers/watertank	/obj/structure/reagent_dispensers/watertank	existing	3
+/obj/structure/sewing_machine	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/sharpener	/obj/structure/farweb_relic	unported_prop	5
+/obj/structure/shuttle/engine/propulsion/burst	/obj/structure/shuttle/engine/propulsion/burst	existing	4
+/obj/structure/sign/biohazard		service_or_decoration	1
+/obj/structure/sign/electricshock		service_or_decoration	1
+/obj/structure/sign/fire		service_or_decoration	2
+/obj/structure/sign/poster		service_or_decoration	1
+/obj/structure/sign/signnew/soulbreaker/allah		service_or_decoration	8
+/obj/structure/sign/signnew/soulbreaker/flag		service_or_decoration	6
+/obj/structure/sign/signnew/soulbreaker/flash		service_or_decoration	7
+/obj/structure/sign/signnew/soulbreaker/panel		service_or_decoration	2
+/obj/structure/sign/signnew/web		service_or_decoration	263
+/obj/structure/sign/signnew/web/bed		service_or_decoration	1
+/obj/structure/sign/signnew/web/cctv		service_or_decoration	2
+/obj/structure/sign/signnew/web/chem		service_or_decoration	1
+/obj/structure/sign/signnew/web/church		service_or_decoration	1
+/obj/structure/sign/signnew/web/church/sunofeternalnight		service_or_decoration	1
+/obj/structure/sign/signnew/web/church_glass		service_or_decoration	15
+/obj/structure/sign/signnew/web/evergreen		service_or_decoration	2
+/obj/structure/sign/signnew/web/firethorn		service_or_decoration	3
+/obj/structure/sign/signnew/web/fish		service_or_decoration	1
+/obj/structure/sign/signnew/web/flag_count		service_or_decoration	8
+/obj/structure/sign/signnew/web/flag_raven		service_or_decoration	1
+/obj/structure/sign/signnew/web/friendly_face		service_or_decoration	16
+/obj/structure/sign/signnew/web/mae_gostosa_do_borg		service_or_decoration	2
+/obj/structure/sign/signnew/web/meister		service_or_decoration	1
+/obj/structure/sign/signnew/web/mine		service_or_decoration	1
+/obj/structure/sign/signnew/web/oldcock		service_or_decoration	1
+/obj/structure/sign/signnew/web/pcross		service_or_decoration	6
+/obj/structure/sign/signnew/web/poster/calendary		service_or_decoration	4
+/obj/structure/sign/signnew/web/poster/comatic		service_or_decoration	2
+/obj/structure/sign/signnew/web/poster/death		service_or_decoration	3
+/obj/structure/sign/signnew/web/poster/graffiti		service_or_decoration	5
+/obj/structure/sign/signnew/web/poster/lana		service_or_decoration	1
+/obj/structure/sign/signnew/web/poster/porn		service_or_decoration	2
+/obj/structure/sign/signnew/web/poster/pray		service_or_decoration	2
+/obj/structure/sign/signnew/web/poster/sad		service_or_decoration	1
+/obj/structure/sign/signnew/web/poster/sewerpipe		service_or_decoration	2
+/obj/structure/sign/signnew/web/poster/sewerpipeflow		service_or_decoration	5
+/obj/structure/sign/signnew/web/poster/thoushall		service_or_decoration	3
+/obj/structure/sign/signnew/web/poster/wallhole		service_or_decoration	1
+/obj/structure/sign/signnew/web/quiet_world		service_or_decoration	1
+/obj/structure/sign/signnew/web/quiet_world/_2		service_or_decoration	1
+/obj/structure/sign/signnew/web/quiet_world/_3		service_or_decoration	1
+/obj/structure/sign/signnew/web/quiet_world/_4		service_or_decoration	1
+/obj/structure/sign/signnew/web/quiet_world/_5		service_or_decoration	1
+/obj/structure/sign/signnew/web/toilet		service_or_decoration	1
+/obj/structure/sign/signnew/web/train		service_or_decoration	1
+/obj/structure/sign/signnew/web/wall_detail		service_or_decoration	2
+/obj/structure/sign/signnew/web/walllarge		service_or_decoration	41
+/obj/structure/sign/signnew/web/wallmedium		service_or_decoration	4
+/obj/structure/sign/signnew/web/wallsmall		service_or_decoration	4
+/obj/structure/sign/signnew/web/wide/armory		service_or_decoration	3
+/obj/structure/sign/signnew/web/wide/evawide		service_or_decoration	2
+/obj/structure/sign/signnew/web/wide/heavensnight		service_or_decoration	1
+/obj/structure/sign/signnew/web/wide/signs/firethorn		service_or_decoration	2
+/obj/structure/sign/signnew/web/wide/signs/firethorn2		service_or_decoration	1
+/obj/structure/sign/signnew/web/wide/signs/oldcock		service_or_decoration	1
+/obj/structure/sign/signnew/web/wide/signs/sanctuary		service_or_decoration	2
+/obj/structure/sink	/obj/structure/sink	existing	33
+/obj/structure/stand	/obj/structure/farweb_relic	unported_prop	5
+/obj/structure/statuespooky/angel_cool	/obj/structure/farweb_relic	unported_prop	3
+/obj/structure/statuespooky/angel_left	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/statuespooky/angel_right	/obj/structure/farweb_relic	unported_prop	4
+/obj/structure/statuespooky/cooldecal	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/statuespooky/creepy	/obj/structure/farweb_relic	unported_prop	1
+/obj/structure/statuespooky/defender	/obj/structure/farweb_relic	unported_prop	2
+/obj/structure/statuespooky/openhelmet_guy	/obj/structure/farweb_relic	unported_prop	3
+/obj/structure/statuespooky/pilar1	/obj/structure/farweb_relic	unported_prop	3
+/obj/structure/statuespooky/pilar2	/obj/structure/farweb_relic	unported_prop	3
+/obj/structure/statuespooky/pillar	/obj/structure/farweb_relic	unported_prop	2
+/obj/structure/stool	/obj/structure/chair/stool	explicit	23
+/obj/structure/stool/barstool2	/obj/structure/farweb_relic	unported_prop	2
+/obj/structure/stool/bed	/obj/structure/bed	explicit	53
+/obj/structure/stool/bed/bedcons	/obj/structure/bed	analogue	5
+/obj/structure/stool/bed/brothel	/obj/structure/bed	analogue	1
+/obj/structure/stool/bed/cerb0	/obj/structure/bed	analogue	11
+/obj/structure/stool/bed/cerb1	/obj/structure/bed	analogue	7
+/obj/structure/stool/bed/chair	/obj/structure/chair/wood	explicit	11
+/obj/structure/stool/bed/chair/ThroneMid	/obj/structure/chair/wood	analogue	1
+/obj/structure/stool/bed/chair/ThroneSides	/obj/structure/chair/wood	analogue	2
+/obj/structure/stool/bed/chair/ThroneSides/top	/obj/structure/chair/wood	analogue	1
+/obj/structure/stool/bed/chair/ThroneSides/wingleft	/obj/structure/chair/wood	analogue	1

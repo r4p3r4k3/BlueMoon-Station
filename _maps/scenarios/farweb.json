@@ -1,0 +1,22 @@
+{
+    "map_name": "Golden River",
+    "map_path": "map_files/Farweb",
+    "map_file": "golden_river.dmm",
+    "persistence_key": "NO_PERSIST",
+    "planetary": true,
+    "station_ruin_budget": 0,
+    "space_ruin_levels": 0,
+    "space_empty_levels": 0,
+    "allow_custom_shuttles": false,
+    "traits": [
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1},
+        {"Station": true, "Gravity": 1}
+    ]
+}
